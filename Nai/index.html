@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜Nuestro Universo Infinito💜</title>
+    <style>
+        :root {
+            --envelope-color: rgba(255, 179, 198, 0.85);
+            --envelope-inside: #ff85a1;
+            --letter-color: #ffffff;
+            --text-color: #4a4a4a;
+            --accent-color: #fb6f92;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* --- Fondo Espacial Profundo --- */
+        body {
+            background: radial-gradient(circle at center, #160f29 0%, #0b061b 50%, #030107 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Capa de Estrellas de Fondo (Polvo cósmico masivo) */
+        .space-background-stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .background-star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- Contenedor y Animación de Estrellas Fugaces --- */
+        .shooting-stars-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .shooting-star {
+            position: absolute;
+            top: var(--top);
+            left: var(--left);
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(90deg, #fff, transparent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+            transform: rotate(-45deg);
+            animation: shoot var(--duration) var(--delay) infinite linear;
+            opacity: 0;
+        }
+
+        /* El truco de la estela brillante usando un pseudo-elemento */
+        .shooting-star::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,1), transparent);
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: rotate(-45deg) translateX(0);
+                opacity: 1;
+            }
+            10% {
+                transform: rotate(-45deg) translateX(-300px);
+                opacity: 0;
+            }
+            100% {
+                transform: rotate(-45deg) translateX(-300px);
+                opacity: 0;
+            }
+        }
+
+        /* Nebulosas sutiles lejanas */
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(131, 56, 236, 0.12) 0%, transparent 25%),
+                radial-gradient(circle at 15% 70%, rgba(251, 111, 146, 0.12) 0%, transparent 30%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- Contenedor de Estrella Grande e Interactiva --- */
+        .star-container {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 20; 
+            user-select: none;
+        }
+
+        .clickable-star {
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #fff, 0 0 22px rgba(255, 255, 255, 0.9);
+            animation: pulseStar 2.5s infinite ease-in-out alternate;
+            transition: transform 0.2s ease;
+        }
+
+        .star-container:hover .clickable-star {
+            transform: scale(1.5);
+            box-shadow: 0 0 15px #fb6f92, 0 0 30px #fb6f92;
+        }
+
+        .star-container span {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 9px;
+            margin-top: 5px;
+            font-weight: bold;
+            text-shadow: 0 0 4px #000;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        .star-container:hover span {
+            color: var(--accent-color);
+        }
+
+        @keyframes pulseStar {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* --- Ventana Emergente Espacial (Pop-up de Estrellas) --- */
+        .star-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(11, 6, 27, 0.96);
+            border: 2px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 15px;
+            color: #fff;
+            z-index: 100;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(131, 56, 236, 0.6);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(8px);
+        }
+
+        .star-popup.open {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .star-popup p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .star-popup button {
+            background: var(--accent-color);
+            border: none;
+            padding: 6px 15px;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Overlay para oscurecer el fondo al abrir estrella */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 99;
+            display: none;
+        }
+
+        /* --- Universo Interactivo (Cuerpos Celestes) --- */
+        .universe-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0 40px 0;
+            width: 100%;
+            max-width: 900px;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        .space-object {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+            user-select: none;
+        }
+
+        .space-object:hover { transform: scale(1.15); }
+        .space-object p {
+            color: #ffffff;
+            font-size: 11px;
+            margin-top: 8px;
+            font-weight: bold;
+            text-shadow: 0 0 5px #000;
+            text-align: center;
+        }
+
+        .graphic { border-radius: 50%; transition: all 0.3s ease; box-shadow: 0 0 15px transparent; }
+        .space-object.active .graphic { transform: scale(1.1); animation: pulseActive 2s infinite alternate; }
+
+        @keyframes pulseActive {
+            0% { box-shadow: 0 0 10px #fff; }
+            100% { box-shadow: 0 0 25px #fb6f92; }
+        }
+
+        /* Estilos de los Planetas */
+        .earth { width: 50px; height: 50px; background: radial-gradient(circle at 30% 30%, #4ea8de, #0077b6, #03045e); }
+        .gas-giant { width: 65px; height: 65px; background: linear-gradient(45deg, #ffb703, #fb8500, #ffb703); position: relative; }
+        .gas-giant::after { content: ""; position: absolute; top: 45%; left: -10px; width: 85px; height: 8px; border: 3px solid rgba(255,183,3,0.5); border-radius: 50%; transform: rotate(-15deg); }
+        .ice-giant { width: 55px; height: 55px; background: radial-gradient(circle at 30% 30%, #b5e2fa, #3a86c8, #0d3b66); }
+        .galaxy { width: 70px; height: 40px; background: radial-gradient(circle, #ff007f 10%, #7928ca 40%, transparent 70%); transform: rotate(-20deg); border-radius: 50%; animation: spin 20s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(340deg); } }
+        .supernova { width: 45px; height: 45px; background: radial-gradient(circle, #fff 20%, #ff4d6d 50%, transparent 80%); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+        .wormhole { width: 55px; height: 55px; background: repeating-radial-gradient(circle, #8338ec, #000 10%, #ff007f 20%); }
+        .nebula { width: 60px; height: 60px; background: radial-gradient(circle, #ff758f, #8338ec, transparent 70%); filter: blur(2px); }
+
+        /* --- Contenedor del Sobre Central --- */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            z-index: 5;
+            transition: margin-top 0.5s ease;
+            margin-top: 40px;
+        }
+
+        .main-content.shifted { margin-top: 130px; }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--envelope-color);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .envelope-wrapper::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 150px solid transparent; border-right: 150px solid transparent;
+            border-top: 110px solid var(--envelope-inside); transform-origin: top;
+            transition: transform 0.4s ease 0.2s; z-index: 3;
+        }
+
+        .envelope-wrapper.open::before { transform: rotateX(180deg); z-index: 1; border-top-color: var(--envelope-color); }
+
+        .envelope-front {
+            position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+            border-left: 150px solid transparent; border-right: 150px solid transparent;
+            border-bottom: 110px solid var(--accent-color); border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px; z-index: 4; pointer-events: none;
+        }
+
+        /* --- La Carta --- */
+        .letter {
+            position: absolute; bottom: 10px; left: 15px; width: 270px; height: 180px;
+            background-color: var(--letter-color); border-radius: 8px; padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2; overflow-y: auto; opacity: 0;
+        }
+
+        .envelope-wrapper.open .letter { transform: translateY(-120px); height: 260px; z-index: 5; opacity: 1; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        .letter-text { font-size: 14px; line-height: 1.6; color: var(--text-color); white-space: pre-line; }
+
+        .hint {
+            margin-top: 25px; color: #ffffff; font-size: 15px; font-weight: bold;
+            text-shadow: 0 0 8px rgba(255,255,255,0.6), 0 2px 4px #000;
+            animation: bounce 1.5s infinite; text-align: center;
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        @media (min-width: 600px) {
+            .main-content.shifted { margin-top: 170px; }
+            .envelope-wrapper { width: 400px; height: 250px; }
+            .envelope-wrapper::before { border-left-width: 200px; border-right-width: 200px; border-top-width: 140px; }
+            .envelope-front { border-left-width: 200px; border-right-width: 200px; border-bottom-width: 140px; }
+            .letter { width: 370px; height: 230px; left: 15px; }
+            .envelope-wrapper.open .letter { transform: translateY(-150px); height: 330px; }
+            .letter-text { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lluvia Continua de Estrellas de Fondo -->
+    <div class="space-background-stars" id="stars-bg"></div>
+
+    <!-- Contenedor de Estrellas Fugaces -->
+    <div class="shooting-stars-container" id="shooting-stars-bg"></div>
+
+    <!-- Estrellas Grandes Interactivas -->
+    <div class="star-container" style="top: 12vh; left: 7vw;" onclick="openStar('✨ Eres mi pensamiento favorito en medio del caos. ✨')">
+        <div class="clickable-star" style="width: 7px; height: 7px;"></div>
+        <span>haz click</span>
+    </div>
+    <div class="star-container" style="top: 38vh; left: 86vw;" onclick="openStar('🛸 En todo mi mapa estelar, tú eres el lugar donde siempre quiero volver.')">
+        <div class="clickable-star" style="width: 8px; height: 8px;"></div>
+        <span>haz click</span>
+    </div>
+    <div class="star-container" style="top: 72vh; left: 10vw;" onclick="openStar('🪐 Ni mil galaxias enteras brillan tanto como tus ojos.')">
+        <div class="clickable-star" style="width: 8px; height: 8px;"></div>
+        <span>haz click</span>
+    </div>
+    <div class="star-container" style="top: 88vh; left: 82vw;" onclick="openStar('💫 Te amo infinitamente, mucho más allá del fin del universo.')">
+        <div class="clickable-star" style="width: 6px; height: 6px;"></div>
+        <span>haz click</span>
+    </div>
+
+    <!-- Pop-up para los mensajes de las estrellas -->
+    <div class="overlay" id="overlay" onclick="closeStar()"></div>
+    <div class="star-popup" id="star-popup">
+        <p id="star-text"></p>
+        <button onclick="closeStar()">Cerrar</button>
+    </div>
+
+    <!-- Universo de Navegación Espacial -->
+    <div class="universe-container">
+        <div class="space-object active" id="btn-mes1" onclick="changeSection('mes1', event)">
+            <div class="graphic earth"></div>
+            <p>Mes 1 Mayo</p>
+        </div>
+        <div class="space-object" id="btn-mes2" onclick="changeSection('mes2', event)">
+            <div class="graphic gas-giant"></div>
+            <p>Mes 2 Junio</p>
+        </div>
+        <div class="space-object" id="btn-mes3" onclick="changeSection('mes3', event)">
+            <div class="graphic ice-giant"></div>
+            <p>Mes 3 Julio</p>
+        </div>
+        <div class="space-object" id="btn-presente" onclick="changeSection('presente', event)">
+            <div class="graphic galaxy"></div>
+            <p>Nuestro Presente</p>
+        </div>
+        <div class="space-object" id="btn-la_verdad" onclick="changeSection('la_verdad', event)">
+            <div class="graphic supernova"></div>
+            <p>La Verdad</p>
+        </div> 
+        <div class="space-object" id="btn-si" onclick="changeSection('si', event)">
+            <div class="graphic wormhole"></div>
+            <p>Si</p>
+        </div> 
+        <div class="space-object" id="btn-naiki" onclick="changeSection('naiki', event)">
+            <div class="graphic nebula"></div>
+            <p>Naiki</p>
+        </div>     
+    </div>
+
+    <!-- Contenedor del Sobre Central -->
+    <div class="main-content" id="main-content">
+        <div class="envelope-wrapper" id="envelope" onclick="toggleEnvelope()">
+            <div class="letter">
+                <div class="letter-text" id="typewriter-text"></div>
+            </div>
+            <div class="envelope-front"></div>
+        </div>
+
+        <p class="hint" id="hint-text">¡Haz clic en el cuerpo celeste y abre el sobre!</p>
+    </div>
+
+    <audio id="bg-music" loop preload="auto"></audio>
+
+    <script>
+        // --- Generación Automática de Fondo Estelar y Fugaces ---
+        const starsBg = document.getElementById('stars-bg');
+        const shootingBg = document.getElementById('shooting-stars-bg');
+
+        // Crear 45 estrellas fijas/titilantes normales
+        for (let i = 0; i < 45; i++) {
+            const star = document.createElement('div');
+            star.classList.add('background-star');
+            star.style.top = `${Math.random() * 100}vh`;
+            star.style.left = `${Math.random() * 100}vw`;
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            
+            // Variar sutilmente tonalidades (blanco, rosa suave, lila suave)
+            const colors = ['#ffffff', '#ffffff', '#ffebf0', '#f1e4ff'];
+            star.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            starsBg.appendChild(star);
+        }
+
+        // Crear 6 estrellas fugaces continuas con desfases de tiempo
+        for (let i = 0; i < 6; i++) {
+            const fStar = document.createElement('div');
+            fStar.classList.add('shooting-star');
+            fStar.style.setProperty('--top', `${Math.random() * 50}vh`); // Salen más de arriba
+            fStar.style.setProperty('--left', `${Math.random() * 40 + 60}vw`); // Hacia la derecha alta
+            fStar.style.setProperty('--duration', `${Math.random() * 4 + 4}s`);
+            fStar.style.setProperty('--delay', `${Math.random() * 10}s`);
+            shootingBg.appendChild(fStar);
+        }
+
+        const messages = {
+            mes1: "Holis Baby, quiero confesarte (aunque ya lo hice y de seguro ya lo sabes) este dia tuve mucho miedo de decir la verdad, fui un cobarde en dejarte sola, cuando te prometi que siempre estare contigo en las Buenas O Malas; conozco y reconozco que sos dificil de convencer\n\nPero creeme que hare todo lo que sea para no perderte de nuevo; Perdoname Una Vez Mas Ori.\n\nNo soy de rogar, pero por ti lo hago, pero esta vez lo hare mejor, no te rogare a ti, sino a Dios, Por Una Oportunidad Mas\n\nAun recuerdo cuando me fastidiabas para que me aprendiera esta cancion, antes era un fastidio, ahora es un metodo de recordar <strong>Todos Esos Buenos Momentos Contigo</strong>\n\nEste mes ha sido muy movido, en el sentido que he sentido muchas veces en mi el impulso de ir a tu casa o pasarte un mensaje, pero prefiero quedarme callado para que TU estes bien\n\nEspero que me Perdones",
+            mes2: "Holis Baby, aun sigo luchando con no sentirme triste y llorar por nosotros, tantas cosas que queria a tu lado pero ambos fuimos ciegos en no ver el mal que haciamos; Quiero que sepas que aun te pienso, te extraño, te aprecio; me esfuerzo cada dia en dejar de pensar en ti, pero mi corazon no te puede olvidar\n\nVeo cada foto tuya de tu facebook (desde el facebook de mi mama) y veo lo cuan linda que sos, mi corazon late a millon cada vez que veo una foto tuya o cuando te pienso\n\nAunque me niegue quererte, Tengo un corazon que no te deja por nada ni nadie\n\n han llegado muchas chicas a buscar algo conmigo, pero no quiero a mas nadie que a ti\n\nNunca pense que el Amor Verdadero era asi, sufre, llora, ruega, perdona, corrige; cuando menos esta en busca de alguien, apareces en mi vida\n\nVos sos como ese cuento que jamas quiero conocer su punto y final; Te ofrezco mi amor real, de un corazon sincero\n\nOri.....Aun Sigues En Mi",
+            mes3: "Holis Baby, genesis me empezo a escribir de nuevo, le salude normal, pero la deje, porque no queria mas problemas, y porque se que en algun momento podre estar contigo; no podre hablar con vos como tanto quiero y no se si vos sentis lo mismo que yo siento de querer escribirte, de decirte que aun sigues en mi, que trate y trate de olvidarte, pero deje de esforzarme en olvidarte, para poder aprender a quererte de la manera correcta\n\nNo te lo puedo negar Te Has Vuelto Mi Debilidad, todas las noches le digo a Dios que te cuide, que guarde tu corazon y pensamientos, al igual que mi",
+            presente: "En este presente; me dejastes sin palabras al leer que aun yo te gusto, de que aun me amas; Sabes? esto no termina pero, yo desde el Lunes 29 de junio, he orado para poder decirte lo que en verdad quiero, tengo y necesito decirte\n\nLa carta que te mande con kehiver, no dice mentiras, pero no era el momento de decirtelo; Antes de que vayas a las otras secciones quiero que sepas que... Dios es un Dios de Segundas oportunidades\n\nTomate un respiro profundo para leer lo que vas a leer en la seccion de La Verdad.",
+            la_verdad: "Ori, he orado por guia, he pensado algo que es lo unico que esta a favor de nosotros, todo depende de que decidas tu; He pensado en tener una Amistad Contigo, pero no cualquier amistad, sino una Amistad con Proposito; Vos diras (pero como si no podemos ni hablar?!!), y yo te digo que no hace falta hablar\n\nTu me conoces al 100% a mi al igual que yo a ti, se lo que piensas, se como te sientes cuando pasa x cosa, conozco tu manera de hablar; entonces, no hace falta\n\nAhora si decides que Si, haz click en donde dice Si\n\n Escucha Esta Parte De La Cancion",
+            si: "Ya ves que si quieres Baby boo jeje; bueno, como yo, se que tu tambien quieres hacer las cosas bien y no tener problemas con tu mama ni con mi familia, ni volver de lo que salimos; hay una manera de hacer las cosas bien y es el Ayuno, la Oracion Constante y la Perseverancia\n\nIsaac, porque esas 3?\n\nEl Ayuno = Es la unica manera de encontrar respuestas, guia, direccion y sabiduria\n\nLa Oracion = Es lo unico que nos mantendra alejado del mal y enfocado en lo que ambos queremos\n\nLa Perseverancia = Esto es como un tatuaje, hay que tenerlo bien marcado, por que no todo se va a dar cuando queramos, el ayuno, la oracion nos ayudaran a perseverar\n\nIsaac pero estaremos desobedeciendo, si pero, Dios no ve las faltas sino lo que estamos haciendo y que lo estamos haciendo con mayor esfuerzo, porque yo si quiero un futuro contigo (nunca he retirado lo dicho) y por lo que me dijistes veo que tu tambien quieres, entonces no podemos darle nada que no nos cueste",
+            naiki: "vos me dijistes que prefieres verme feliz aun asi sea con alguien mas; la verdad es que no busco a nadie mas que a ti, yo aun no me rindo, aun pienso en que hare para poder hablar con tus padres, en como tener algo contigo y que nadie lo mire como antes, TE QUIERO A TI ORI, NO HAY NADIE MAS IGUAL QUE TU EN ESTE FOKIN PLANETA; espero que tu respuesta pueda ser un si, y te dire especificamente que hacer, OJO nada es inventado, todo ya esta calculated, te pido que confies en mi Ori, Te Amo Como Las Estrellas De Las Galaxia Multiplicadas Por Cada Una De Escucha"
+        };   
+        
+        const songs = {
+            mes1: "Mi Persona Favorita.mp3", 
+            mes2: "M.A.I.mp3", 
+            mes3: "A Dónde Vamos.mp3", 
+            presente: "Yes or No.mp3",
+            la_verdad: "Bajo La Mesa.mp3",
+            si: "Mi Vida Entera.mp3",
+            naiki: "23.mp3"
+        };
+
+        let currentSection = 'mes1';
+        let typingTimeout;
+        const envelope = document.getElementById('envelope');
+        const mainContent = document.getElementById('main-content');
+        const textElement = document.getElementById('typewriter-text');
+        const music = document.getElementById('bg-music');
+        const hintText = document.getElementById('hint-text');
+
+        music.src = songs[currentSection];
+        music.load();
+
+        function openStar(text) {
+            document.getElementById('star-text').textContent = text;
+            document.getElementById('star-popup').classList.add('open');
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function closeStar() {
+            document.getElementById('star-popup').classList.remove('open');
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        function changeSection(section, event) {
+            event.stopPropagation(); 
+            if (currentSection === section) return; 
+
+            currentSection = section;
+            
+            document.querySelectorAll('.space-object').forEach((obj) => {
+                if (obj.id === `btn-${section}`) {
+                    obj.classList.add('active');
+                } else {
+                    obj.classList.remove('active');
+                }
+            });
+
+            music.src = songs[currentSection];
+            music.load();
+
+            if (envelope.classList.contains('open')) {
+                music.play().catch(e => console.log("Audio block:", e));
+                clearTimeout(typingTimeout);
+                textElement.innerHTML = "";
+                typeWriter(messages[currentSection], 0);
+            }
+        }
+
+        function toggleEnvelope() {
+            if (!envelope.classList.contains('open')) {
+                envelope.classList.add('open');
+                mainContent.classList.add('shifted');
+                hintText.textContent = "¡Haz clic de nuevo para cerrarlo!";
+
+                music.play().catch(error => {
+                    setTimeout(() => { music.play(); }, 100);
+                });
+
+                setTimeout(() => {
+                    textElement.innerHTML = "";
+                    typeWriter(messages[currentSection], 0);
+                }, 600);
+            } else {
+                envelope.classList.remove('open');
+                mainContent.classList.remove('shifted');
+                hintText.textContent = "¡Haz clic en el sobre para abrirlo!";
+                
+                clearTimeout(typingTimeout);
+                textElement.innerHTML = ""; 
+                music.pause(); 
+            }
+        }
+
+        function typeWriter(text, i) {
+            if (i < text.length) {
+                if (text.substr(i, 8) === "<strong>") {
+                    textElement.innerHTML += "<strong>";
+                    i += 8;
+                    let endTag = text.indexOf("</strong>", i);
+                    if (endTag !== -1) {
+                        let boldText = text.substring(i, endTag);
+                        textElement.innerHTML += boldText + "</strong>";
+                        i = endTag + 9;
+                    }
+                }
+                
+                if (i < text.length) {
+                    textElement.innerHTML += text.charAt(i);
+                    typingTimeout = setTimeout(() => typeWriter(text, i + 1), 50);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
